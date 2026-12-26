@@ -10,7 +10,8 @@ const validateApiResponse = async (response: Response) => {
         response.url,
         response.status,
         `API Request failed with status ${response.status}. Details: ${json?.details || json?.error || response.statusText}`,
-        json?.details || json?.error || response.statusText
+        json?.details || json?.error || response.statusText,
+        json?.fieldErrors && typeof json.fieldErrors === 'object' ? json.fieldErrors : undefined
     );
 }
 

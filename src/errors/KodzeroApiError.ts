@@ -2,8 +2,9 @@ class KodzeroApiError extends Error {
     url: string;
     statusCode: number;
     details: string;
+    fieldErrors?: Record<string, string[]>;
 
-    constructor(url: string, statusCode: number, message: string, details?: string) {
+    constructor(url: string, statusCode: number, message: string, details?: string, fieldErrors?: Record<string, string[]>) {
         
         super(message);
 
@@ -11,6 +12,7 @@ class KodzeroApiError extends Error {
         this.url = url;
         this.statusCode = statusCode;
         this.details = details || '';
+        if (fieldErrors) this.fieldErrors = fieldErrors;
     }
 }
 
